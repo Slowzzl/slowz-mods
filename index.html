@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mods do slowz</title>
+<meta name="claude:search" content="Log de lançamento dos mods do slowz para o modpack COBBLEVERSE (Minecraft 1.21.1, Fabric, Cobblemon): SlowzHub, SlowzBattle, SlowzCamera e SlowzFurnaces (fornalhas em níveis). Lista cada item com o ícone do jogo, a receita e o que faz, mais os apps do smartphone e do smartwatch, as teclas e os recursos de batalha e de fotografia. Página de patch notes com cartões de itens em pixel art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf7,#121417);
+  --panel:light-dark(#ffffff,#1b1e23);
+  --ink:light-dark(#1d1f24,#eceef2);
+  --soft:light-dark(#5a6070,#a5acb9);
+  --line:light-dark(#e6e3dc,#2b3038);
+  --red:#d7263d; --red-ink:light-dark(#b81d31,#ff6b7d);
+  --chip:light-dark(#f1efe9,#252a31);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Nunito Sans",system-ui,sans-serif}
+img.px{image-rendering:pixelated;image-rendering:crisp-edges}
+a{color:inherit}
+code{font-size:.92em;background:var(--chip);padding:1px 5px;border-radius:5px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+header.top{background:var(--red);color:#fff;padding:clamp(28px,6vw,64px) 0 0;overflow:hidden}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:end}
+.hero h1{font:700 clamp(36px,6vw,56px)/1.03 "Pixelify Sans",sans-serif;margin:0 0 14px}
+.hero p{margin:0 0 22px;max-width:56ch;font-size:17.5px}
+.vers{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.vers a{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 14px 8px 8px;text-decoration:none;font-weight:700}
+.vers a:hover{background:rgba(0,0,0,.34)}
+.vers img{width:32px;height:32px;border-radius:7px}
+.vers small{display:block;font-weight:600;opacity:.88;font-size:13px}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:rgba(0,0,0,.2);padding:12px;border-radius:14px 14px 0 0}
+.shelf span,.slot{background:#c6c6c6;border:3px solid;border-color:#373737 #fff #fff #373737;display:grid;place-items:center}
+.shelf span{aspect-ratio:1}
+.shelf img{width:72%;height:72%}
+
+nav.jump{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.jump .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.jump a{flex:none;white-space:nowrap;text-decoration:none;font-weight:700;font-size:14.5px;padding:7px 12px;border-radius:8px;color:var(--soft)}
+nav.jump a:hover{background:var(--chip);color:var(--ink)}
+
+section.mod{padding:clamp(40px,7vw,72px) 0 30px;border-bottom:1px solid var(--line)}
+.modhead{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+.modhead img{width:64px;height:64px;border-radius:14px;flex:none}
+.modhead h2{font:700 clamp(30px,4.4vw,44px)/1.05 "Pixelify Sans",sans-serif;margin:0}
+.modhead .tag{font-size:14px;font-weight:800;color:var(--red-ink)}
+.lede{font-size:18px;max-width:68ch;margin:6px 0 26px}
+h3{font:700 23px/1.2 "Pixelify Sans",sans-serif;margin:44px 0 6px}
+h3+p.sub{margin:0 0 18px;color:var(--soft);max-width:72ch}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:64px 1fr;gap:4px 14px;align-content:start}
+.card.plain{grid-template-columns:1fr}
+.slot{grid-row:span 3;width:64px;height:64px}
+.slot img{width:48px;height:48px}
+.card h4{margin:0;font-size:17.5px;line-height:1.25}
+.card .meta{font-size:13.5px;color:var(--soft);font-weight:600}
+.card p{margin:4px 0 0;font-size:15.5px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.card li{margin:2px 0}
+.card .wide{grid-column:1/-1}
+.recipe{grid-column:1/-1;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
+.recipe b{font-size:12.5px;color:var(--soft);font-weight:800;margin-right:2px}
+.chip{background:var(--chip);border-radius:6px;padding:2px 8px;font-weight:600}
+.big{grid-column:span 2}
+@media(max-width:700px){.big{grid-column:auto}}
+
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.app{display:grid;grid-template-columns:48px 1fr;gap:3px 12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;align-content:start}
+.ic{grid-row:span 2;width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
+.ic img{width:32px;height:32px}
+.app h4{margin:0;font-size:16.5px}
+.need{font-size:12px;font-weight:800;color:var(--red-ink);margin-left:6px;white-space:nowrap}
+.free{font-size:12px;font-weight:800;color:var(--soft);margin-left:6px;white-space:nowrap}
+.app p{margin:0;font-size:14.5px;grid-column:2}
+.app ul{grid-column:1/-1;margin:8px 0 0;padding-left:18px;font-size:14.5px}
+
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-top:14px}
+@media(max-width:820px){.feature,.hero{grid-template-columns:1fr}.shelf{display:none}}
+.feature h4{font:700 20px/1.2 "Pixelify Sans",sans-serif;margin:0 0 8px}
+.feature p,.feature li{font-size:15.5px}
+.feature ul{padding-left:18px;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+kbd{font:700 13px/1 "Pixelify Sans",monospace;background:var(--chip);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:3px 7px}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px;margin-top:6px}
+.keys div{display:flex;gap:10px;align-items:center;font-size:15px}
+.note{font-size:14px;color:var(--soft);margin:18px 0 0;max-width:80ch}
+
+.hud{background:#171a1f;color:#e8ecf2;border-radius:14px;padding:14px;font-size:13.5px;display:grid;gap:9px;align-content:start}
+.hud .row{display:flex;flex-wrap:wrap;gap:6px}
+.hud .p{border-radius:6px;padding:3px 8px;font-weight:700}
+.hud .w{background:#5b4a12;color:#ffe08a}.hud .t{background:#123f2a;color:#8ef0b8}.hud .f{background:#3d2266;color:#d6b8ff}
+.hud .s{background:#2a2f37}.hud .up{color:#7ef29a}.hud .dn{color:#ff8a8a}
+.hud .bar{height:8px;border-radius:4px;background:#2a2f37;overflow:hidden;margin-top:4px}.hud .bar i{display:block;height:100%;background:#45d07a}
+.hud .mv{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hud .mv span{background:#232830;border-radius:8px;padding:7px 9px;font-weight:700}
+.hud .mv em{font-style:normal;font-size:12px;font-weight:800;display:block}
+.se{color:#7ef29a}.ne{color:#ff8a8a}.im{color:#9aa3b2}
+
+.tiers{display:grid;gap:8px}
+.tier{display:grid;grid-template-columns:56px 1fr auto;gap:4px 16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px 10px 10px}
+.tier .slot{grid-row:span 2;width:56px;height:56px}.tier .slot img{width:42px;height:42px}
+.tier h4{margin:0;font-size:17px}
+.tier .recipe{grid-column:2;margin:0}
+.tnote{font-size:13px;font-weight:700;color:var(--soft);margin-right:6px}
+.speed{grid-row:1/span 2;grid-column:3;display:grid;justify-items:end;gap:5px}
+.speed b{font:700 22px/1 "Pixelify Sans",sans-serif;color:var(--red-ink)}
+.speed i{display:block;height:6px;border-radius:3px;background:var(--red)}
+.tier.top{border-color:var(--red);border-width:2px}
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.kit{display:grid;grid-template-columns:48px 1fr;gap:2px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 10px}
+.kit .slot{grid-row:span 2;width:48px;height:48px}.kit .slot img{width:36px;height:36px}
+.kit h4{margin:0;font-size:15.5px}.kit p{margin:0;font-size:13.5px;color:var(--soft)}
+@media(max-width:600px){.tier{grid-template-columns:56px 1fr}.speed{grid-row:auto;grid-column:2;justify-items:start}}
+
+footer{padding:40px 0 60px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Mods do slowz no COBBLEVERSE</h1>
+      <p>Tudo o que os quatro mods próprios do modpack adicionam: cada item com o ícone do jogo, a receita e o que faz, os apps do celular e do relógio, e o que muda nas batalhas, nas fotos e nas fornalhas.</p>
+      <ul class="vers">
+        <li><a href="#hub"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABuUlEQVR42u3bzy4DQQDH8b6KCwkXceSyqv+2XLwAd1Qp1XLxCAhtbVH15wE8gh7cPUIfQTZxZo7z+0lmsimyaX+H76Xp7sx8JGt2l8zG8szXJJcRgAAEAB+8zs9CcRw74++n/XgBCEAAAhCAAAQgAAEIQAACEIAABPAToFsrQoPBADrdXIKi6SnobCsL8fFRrYDR8b16CUo6/vV+AeLjBSAAAbgB7sygdufbWYgncHtYgnr1EHo6XoXae3no+WQN6h4UMfqB8Ph8fp7v/VEICUAAAnADVNYXnM0tllOdb/4CEIAA3ACPzTLUMRcqu1En+PEeOBv1/A9NjC+aAhCAANwArWoO4o0IDzgMAmc+AN+CgpehM/6+b+MmAAEIwA1wY25A7PiE/72x8S2Y45szAQhAAMkAkt5MpK0/vxsUgADGHCDpQ8+r3RzELzb4RUi/EUIXOysQj39ZyUF8Ue43yhA/JOWHvAIQgACSAfAAvFFqmUXbtat5iF9Wfr5lnfH4vADfixDfRk4AAhDAaBdBnkBkFmXHfyDRMZ/ZJQXgl6eReShjx8B8Uf313wICEMCYA+g/RwUggInqG/8i2v5UHW/wAAAAAElFTkSuQmCC" alt=""><span>SlowzHub<small>versão 2.3.4</small></span></a></li>
+        <li><a href="#battle"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxYjFlMjMiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMiAzMmEyMCAyMCAwIDAgMSA0MCAweiIgZmlsbD0iI2Q3MjYzZCIvPjxyZWN0IHg9IjEyIiB5PSIyOS41IiB3aWR0aD0iNDAiIGhlaWdodD0iNSIgZmlsbD0iIzFiMWUyMyIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjciIGZpbGw9IiMxYjFlMjMiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt=""><span>SlowzBattle<small>versão 2.5.0</small></span></a></li>
+        <li><a href="#camera"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA50lEQVR42u3YMQ4BQRSH8TmEgkJsQSVbSSQm0WyiUVAp0DuKwhFUapdwDb29x9OaKcy+vER21vcl/9Ju9lfMwjkiIiKihu0OJ7EMAAAAyDu/XIll2vs9vRfNAAAAAFvrzV66PAAAAOB780Uln5uWM9Out7tp1vuPikkwAAAAQAdw9GPV4gfoFd60+Hqp+8vrEgwAAAD47SGYeqBHLcHK7TlY6vOtfwsAAMCfAWgPvfiBtQDaL0oAAABAuw5BK0D2bwEAAMgMILcfQ/EAAAAA/hQFAAAAmgP0B0Pp8gAAAAAiIiIiIiL3BhisMtLCWVlSAAAAAElFTkSuQmCC" alt=""><span>SlowzCamera<small>versão 1.0.0</small></span></a></li>
+        <li><a href="#furnaces"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAChUlEQVR42u3bO09TYQDG8X6OLn4EFxcnBAIaJSZiS+9QaCfj4OTi5OLOAJgqEKLoADEhOniL0AK9t5a2QKFc23oD/AzYyfR5TvISE0Ka+Ay/hXPKOeff5M0573tqu/rk8en/zKYACqAA8Ifhb7vo+x4IHdXA4P4mcCajILBTBv5qCXRPPQWO5mdaDTd2wODeBnAkloCnlAHur0mgAAqgAOYAA9lVo5GfB8C/VTTyVdaAMxUD1yZGgW+zAJzpZcDH927kgbuQAqGjQ6AACqAA5gDB2jbgQY4HJT6gr1IArlwc8KDa83IKeIppwINef+wTin4EIz/2AQ+qCqAACmAO4F3PgYHMCgjsroMrjx4C3p+3Dx1UgOXz2RXA2x3xRRA6roHwSR3wF6QACqAA5gB9b+dB7+w06Hv3BvCNzK2FOdDzYhLcfr8AuiYnQGdkDNyYmwW9r2ZA1/Nx0PlsDPAgqwAKoADmAJYJjlQUBJqTGK06xkfBnaUPgG9c7q5+AXzjwhMu/DDlyicABw7WqyBQLQMFUAAFMAfghxm+0bj84H5b4y/QU8wABVAABTAHcK+lgCOxCOx2e1vjhzGehFUABVAAc4Dw7wbgxc52DxA6roNgc+K2lQIogAKYA/CExvXXM4APmLxpA6eRS8Cy/R6ybC92gLP+P59P93QE8ASPAiiAApgD9C9/BryQwQfkE+IL4As+7/35fPh8PaUsUAAFUABzAFc+DviFCEuAC75g3l8BFEABzjdA6Nch8JZzwBLggi/4rBshZzoG/NtFoAAKoAD/9rI0L4wMHW4BfgmJFyL4xooXR/lhhRc3eaEjfNIA/IMIy/nSoKgACqAA+uGkAiiAAvz1B5kdBWkoNdY2AAAAAElFTkSuQmCC" alt=""><span>SlowzFurnaces<small>versão 1.1.0</small></span></a></li>
+      </ul>
+    </div>
+    <div class="shelf" aria-hidden="true">
+      <span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+UlEQVR42mNgQAJW+Tf+E4MZsAGQBJ+AGArW0DEDY3RxNa8J/3Ea8Pr1VzCWk7LBwHnPKggbUOB4HC8maMD//p7/74MD/mc7H/v//3/K//+nNMDsRd+X/U/bnUXYAJBmEE51PQrWDMIgNkgzUQYkuB/BiwkakPrp/3/Nbd/+R3ke/v//dBbQS3oQ9rxz/z8kTSJsAEgzCId6HQJrBmEQG6SZKAP8fQ7ixQQNeN784/9q9z3/vfwO/AeBN+8/gtlJQLbasVuEDQBpBmGXgP1gzSAMYoM0E2WAfdA+vJigAVYh+8D4zr3XKBgmTtAAYjBWA0AAJEEMRtYDAMSzn0S88qRWAAAAAElFTkSuQmCC" alt=""></span><span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeElEQVR42mNgwAHcfCL+a+iYwDEDqSAhreg/MibZALJdMG3Oiv/4MFGahSSUsGKQHF7voGtWqZgGxiC26uU0ME20ASCNDieewdkwcaIMgGkAGQDDMDGSDADhp5amKGInTlwi3gvY2GQHItEGUBSN2JIw2Ul66GQmAAou6jxIIL9jAAAAAElFTkSuQmCC" alt=""></span><span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvUlEQVR42mNgQAL/p7n9JwYzYAMgCT4BMRSsoWMGxujiZ0OV/+M0QETOBi8mbIC8HV6M1YC86///wwwQVXT8//XXfzAGsdH5GAaANCO7QEzZBaxYY9p/MBuEQWyQGIhN0AXiqm54McEwkFD3xIsJGiCp4YMXEzRASssfjEH+xsaGGQALOwwDpHUC4RikEYSRxZBdgGIIzAAZvRC8mKALQBKyBuFYMUiOYBjIGUXhxQQNIAZjNQAEQBLEYGQ9ADNhcKaemX+pAAAAAElFTkSuQmCC" alt=""></span><span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkUlEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmnA/x0aRGGiDTg2Xx2MiTJATErx/88VqnC8YHsfCkaWA6nFawDMZnRMtAH/r8f+/39KAxUDxYg2QEZe7b+5jSucD2KDxAga8GA6AoM0YGODMFEG4MM4DSAFUy0XAwBWeXNm7SnJDgAAAABJRU5ErkJggg==" alt=""></span><span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOUlEQVR42mNgoBVQVlD7j4zpZ4CImMx/fJgoA1Li0/7bmNthYPoasKXiPwqmvwGjXhhoL1CUlEkFAFJDxlXwFtQ0AAAAAElFTkSuQmCC" alt=""></span><span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABVklEQVR42mPQLnj+H4T///8HxqTyGTQyrv0H4Q8f3oAxqXzKDVCJPfAfhG/cuALGpPLBLjBVEQObBqJJ5TMYKor8pwQzxNmr/Z+cZv9fxyaAJNwVb/Xf31ThP0OEtcr/WAf1/zJqJv/vuNmA6Wc2RmAMYkctgIhFnfgApmEYpCfEQuk/QyzQBe1xlmDBE0a6YPrr169gDGJXnIgC0zbT7oAN+XUWYuDEFFuIC6JsVf/3J9v+twlIQbEBHwap7U6w/h9srggJAxBnTqEnSXhWthPECzF2qv8P9kSRhQPNgC6ItFH572eiQBYGGxANDIM5OU7/O4HRMjXdHhwe8/NcgFFr9//POQcwnp/n/L8zzur/jEzH/wvyXYBRaP1/eqbD/1BLqBdAsQAypCLY+H9fks3/hUBFII1HeuTAGMQGWQDCs4F+7060/t8Rh5YOsGGYC3DJg7wAAGmARPC5dKd5AAAAAElFTkSuQmCC" alt=""></span>
+      <span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAiElEQVR42mNgGFQgNCrtPzIm2QArW9f/yBhZ7oaV1X8YxtDo5Rf5nxwMN8DM0um/tq4xCp61YBUKRpeXV1BFNSDaSgWOQRpEFKxQMEgMJv//cRemAcimwzTtf/L/v65/G5yP1wXITodpAGlGNgDZK0S5AN0AqoUBCON1AcmxICEp+58czDA8AABt8fMgWNaZVgAAAABJRU5ErkJggg==" alt=""></span><span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWUlEQVR42mNgoBb4/O7Jf2Lx3Wsn/mM1oP7If6IwWQb8f5AGxrQ1YPmN/0Rh+hhQfTkfBRNlALIGn/UBKBhZDqcB6JpwYdoZQHFKHFgDbl468p9YjNUAcgEAh7osvbQQeLwAAAAASUVORK5CYII=" alt=""></span><span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVklEQVR42mNgoBbw0hL7D8INAXpEYZwGZNsr4cUvDkX999eTIN8AECbKgM/vnmDFJBlQf+Q/Cqa/AT7rA1AwyQZQHAYUGUBRNIISCz5Mn4RE/6RMLgAAZGJubZP0IM0AAAAASUVORK5CYII=" alt=""></span><span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAATElEQVR42mNgoAZYUWL/nxwMN6ArSvs/ORjDgI9vHhGF8RpQf+Q/XkyWAf8fpIHxwBlAkhd81gfgxSPBAIoSEtlJOc5a6j85mCo5GQCcJfyUhYxjQQAAAABJRU5ErkJggg==" alt=""></span><span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABg0lEQVR42p1TPU8CQRDllxgLYii08GJjJJYm8nkKJMbIX6CmU1BRlChiQk1NjYCKCgQVVBprKmMs7WgMybhv9IbbeI0ULzuz2Xnz5mNdG0tuii/PTAwXCD5uV+ggvvgvIGZ1fuqHoH8eo+v9IDWzYeqeRqh9ZFIvH6VW1qT73BrltgyqpvxUTwfExikEV3tB+nzvMjzJgdjAxY6Pvt4SjIFhiI1kQvB4ss6PKx63Btw9nUUlyI5a2j8mgGPPagekIqCc8wrgayXcHYYlYGDMMSy/rsidFECZEKBOe7Cd5EGV11QJUCYSIfPlbkBXgM5zAz2zNBqNGLCtEobDIcNbNsXWelBN+USyRWD5N5kQBxSLJQF8jFII2scmP04mNrUTALmV1Q6oFoKGyvLaKTmioRbMSUEjExwTPBeiLBXbhwVB3djOXj7Cp5MCEGurjKag0yAC+0shxve83t3+H2ibiI+BESFjZdtHLyoQKjDelvoXHfUfar/7j/nD1j5TaGF6IoDgG+CBmw5q4aJ0AAAAAElFTkSuQmCC" alt=""></span><span><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgklEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmkAw4S5RGGCBsAALj5WA8SkFP8zNPfD8aHTV7CyQRislpABD56+/H/+xR8wBrHJMmDxna9gTJYB5HmhtAGM4YGGg0/QAEIYpwGkYKrlYgDdoGUI95U3sQAAAABJRU5ErkJggg==" alt=""></span>
+    </div>
+  </div>
+</header>
+
+<nav class="jump"><div class="wrap">
+  <a href="#hub">SlowzHub</a><a href="#hub-items">Aparelhos</a><a href="#hub-sd">Cartões SD</a><a href="#hub-blocks">Lojas e bounties</a><a href="#hub-apps">Apps</a><a href="#hub-taxi">Táxi e mapa</a><a href="#hub-keys">Teclas</a><a href="#battle">SlowzBattle</a><a href="#camera">SlowzCamera</a><a href="#furnaces">SlowzFurnaces</a>
+</div></nav>
+
+<main>
+<section class="mod" id="hub"><div class="wrap">
+  <div class="modhead"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABuUlEQVR42u3bzy4DQQDH8b6KCwkXceSyqv+2XLwAd1Qp1XLxCAhtbVH15wE8gh7cPUIfQTZxZo7z+0lmsimyaX+H76Xp7sx8JGt2l8zG8szXJJcRgAAEAB+8zs9CcRw74++n/XgBCEAAAhCAAAQgAAEIQAACEIAABPAToFsrQoPBADrdXIKi6SnobCsL8fFRrYDR8b16CUo6/vV+AeLjBSAAAbgB7sygdufbWYgncHtYgnr1EHo6XoXae3no+WQN6h4UMfqB8Ph8fp7v/VEICUAAAnADVNYXnM0tllOdb/4CEIAA3ACPzTLUMRcqu1En+PEeOBv1/A9NjC+aAhCAANwArWoO4o0IDzgMAmc+AN+CgpehM/6+b+MmAAEIwA1wY25A7PiE/72x8S2Y45szAQhAAMkAkt5MpK0/vxsUgADGHCDpQ8+r3RzELzb4RUi/EUIXOysQj39ZyUF8Ue43yhA/JOWHvAIQgACSAfAAvFFqmUXbtat5iF9Wfr5lnfH4vADfixDfRk4AAhDAaBdBnkBkFmXHfyDRMZ/ZJQXgl6eReShjx8B8Uf313wICEMCYA+g/RwUggInqG/8i2v5UHW/wAAAAAElFTkSuQmCC" alt=""><div><div class="tag">Versão 2.3.4 · servidor e cliente</div><h2>SlowzHub</h2></div></div>
+  <p class="lede">Smartphone e smartwatch com apps de verdade, economia com lojas e bounties, e o táxi de Pokémon voadores. Tudo ligado ao Cobblemon e aos PokéDollars (CobbleDollars) do servidor.</p>
+
+  <h3 id="hub-items">Aparelhos e baterias</h3>
+  <p class="sub">O celular e o relógio abrem os mesmos apps. Seis apps vêm de fábrica; os outros se instalam com Cartões SD.</p>
+  <div class="grid">
+    <article class="card big">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+UlEQVR42mNgQAJW+Tf+E4MZsAGQBJ+AGArW0DEDY3RxNa8J/3Ea8Pr1VzCWk7LBwHnPKggbUOB4HC8maMD//p7/74MD/mc7H/v//3/K//+nNMDsRd+X/U/bnUXYAJBmEE51PQrWDMIgNkgzUQYkuB/BiwkakPrp/3/Nbd/+R3ke/v//dBbQS3oQ9rxz/z8kTSJsAEgzCId6HQJrBmEQG6SZKAP8fQ7ixQQNeN784/9q9z3/vfwO/AeBN+8/gtlJQLbasVuEDQBpBmGXgP1gzSAMYoM0E2WAfdA+vJigAVYh+8D4zr3XKBgmTtAAYjBWA0AAJEEMRtYDAMSzn0S88qRWAAAAAElFTkSuQmCC" alt="Smartphone"></div>
+      <h4>Smartphone</h4>
+      <div class="meta">Tecla <kbd>Y</kbd> ou clique direito com ele na mão</div>
+      <p>A tela inicial do celular, com os apps em grade, relógio e notificações no canto da tela.</p>
+      <ul class="wide">
+        <li>Pinte o corpo do celular em <b>Ajustes</b>: cada pintura gasta 1 corante da cor escolhida.</li>
+        <li>Organize os apps na <b>Loja de apps</b>: ordem, esconder ou mostrar, quais vão para o relógio e atalhos de teclado (Atalho 1 a 8).</li>
+        <li>As notificações abrem com <kbd>Enter</kbd> e fecham com <kbd>Backspace</kbd>.</li>
+      </ul>
+      <div class="recipe"><b>Receita</b><span class="chip">5 Barras de ferro</span><span class="chip">Painel de vidro</span><span class="chip">Redstone</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvUlEQVR42mNgQAL/p7n9JwYzYAMgCT4BMRSsoWMGxujiZ0OV/+M0QETOBi8mbIC8HV6M1YC86///wwwQVXT8//XXfzAGsdH5GAaANCO7QEzZBaxYY9p/MBuEQWyQGIhN0AXiqm54McEwkFD3xIsJGiCp4YMXEzRASssfjEH+xsaGGQALOwwDpHUC4RikEYSRxZBdgGIIzAAZvRC8mKALQBKyBuFYMUiOYBjIGUXhxQQNIAZjNQAEQBLEYGQ9ADNhcKaemX+pAAAAAElFTkSuQmCC" alt="Rotom Phone"></div>
+      <h4>Rotom Phone</h4>
+      <div class="meta">Fusão com um Rotom seu</div>
+      <p>Com o celular na mão, <b>Shift + clique direito</b> num Rotom seu e ele entra no celular. Fundido, ele recarrega a bateria, pilota o drone na própria forma (brilhante, se for shiny) e ganha amizade. Dá para separar quando quiser.</p>
+    </article>
+    <article class="card big">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeElEQVR42mNgwAHcfCL+a+iYwDEDqSAhreg/MibZALJdMG3Oiv/4MFGahSSUsGKQHF7voGtWqZgGxiC26uU0ME20ASCNDieewdkwcaIMgGkAGQDDMDGSDADhp5amKGInTlwi3gvY2GQHItEGUBSN2JIw2Ul66GQmAAou6jxIIL9jAAAAAElFTkSuQmCC" alt="Smartwatch"></div>
+      <h4>Smartwatch</h4>
+      <div class="meta">Tecla <kbd>U</kbd> · vestido no pulso</div>
+      <p>Aparece no pulso de quem usa. Ao abrir, o jogador levanta o braço e um holograma redondo sai do relógio, com os apps em volta, a hora no centro e vida, coordenadas e bateria em cima.</p>
+      <ul class="wide">
+        <li>O holograma fica no mundo: os outros jogadores veem o braço levantado e o disco no seu pulso.</li>
+        <li>Em primeira pessoa aparece o braço do relógio; em terceira pessoa o disco fica grande ao seu lado. Clique no app direto no holograma.</li>
+        <li>Role o mouse para trocar de página. Escolha o braço (esquerdo, direito ou automático) no próprio relógio.</li>
+      </ul>
+      <div class="recipe"><b>Receita</b><span class="chip">Smartphone</span><span class="chip">2 Couro</span><span class="chip">2 Pepitas de ferro</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAN0lEQVR42mNgoBWocJP7j4zpZ4CImMx/fJgoAx7Mjv6/o9gYA48aMPIM+H8tCgXT1wCKkjKpAABafdWRyrHsTAAAAABJRU5ErkJggg==" alt="Bateria I"></div>
+      <h4>Bateria I</h4>
+      <div class="meta">Capacidade 200 · clique direito instala</div>
+      <p>Dobra a carga do celular (a de fábrica é 100).</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Bloco de cobre</span><span class="chip">3 Barras de ferro</span><span class="chip">Redstone</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOUlEQVR42mNgoBXI4+f/j4zpZ4CImMx/fJgoAy65uf1fJSeHgUcNINGA/1FRKJj+BgxxL1CUlEkFABf+vTl6iZ4oAAAAAElFTkSuQmCC" alt="Bateria II"></div>
+      <h4>Bateria II</h4>
+      <div class="meta">Capacidade 400 · incomum</div>
+      <p>O dobro da Bateria I.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Bateria I</span><span class="chip">4 Blocos de redstone</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOUlEQVR42mNgoBVQVlD7j4zpZ4CImMx/fJgoA1Li0/7bmNthYPoasKXiPwqmvwGjXhhoL1CUlEkFAFJDxlXwFtQ0AAAAAElFTkSuQmCC" alt="Bateria III"></div>
+      <h4>Bateria III</h4>
+      <div class="meta">Capacidade 800 · rara</div>
+      <p>A maior carga possível.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Bateria II</span><span class="chip">Barra de netherite</span></div>
+    </article>
+  </div>
+
+  <div class="feature">
+    <div>
+      <h4>Como a bateria funciona</h4>
+      <p>A bateria só vale quando o servidor a liga nas configurações. Ações do celular gastam energia. Ela recarrega sozinha, devagar; mais rápido com Pokémon do tipo Elétrico na equipe ou com um Rotom fundido; e bem rápido enquanto você dorme.</p>
+    </div>
+    <table>
+      <thead><tr><th>Ação</th><th style="text-align:right">Gasto</th></tr></thead>
+      <tbody>
+        <tr><td>Soltar o drone</td><td class="n">6</td></tr>
+        <tr><td>Curar a equipe · Viajar de táxi</td><td class="n">5</td></tr>
+        <tr><td>Procurar bioma ou estrutura · Aceitar convite · Localização ao vivo</td><td class="n">2</td></tr>
+        <tr><td>Postar · Convidar · Pix · Abrir o PC · Ensinar TM · Ver spawns</td><td class="n">1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="hub-sd">Cartões SD</h3>
+  <p class="sub">Todo cartão de app começa como um <b>Cartão SD virgem</b>. Na bancada: o cartão virgem no centro, 4 itens iguais nos cantos e 4 nas laterais. Com o cartão do app na mão, clique direito para instalar.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAQklEQVR42mNgGFRATknnPy5MtAEmFSf+P9vnhpUGYbyGDR4D8OEhYsDrd1+xYpIMgNlItgEUu4AiAygKRGIwVTMgAKMyMMdwlWLtAAAAAElFTkSuQmCC" alt="Cartão SD virgem"></div>
+      <h4>Cartão SD virgem</h4>
+      <div class="meta">Base de todos os cartões</div>
+      <p>Sozinho não instala nada; vira qualquer cartão de app.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Melhoria (Cobblemon)</span><span class="chip">4 Barras de ouro</span><span class="chip">2 Redstone</span><span class="chip">2 Barras de ferro</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdElEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmnAd5MyojBRBoAANjZOA8SkFP8/NMgBY1wAJg9SS7IB7z99Id4AdEOQNRNtAMwQdM14DTilnUgUpp0BpGCq5WIAQ82Ckj2OUdoAAAAASUVORK5CYII=" alt="Cartão SD: Social"></div>
+      <h4>Cartão SD: Social</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala o Social: posts, fotos e perfis dos jogadores.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Bolsas de tinta brilhante</span><span class="chip">4 Fragmentos de ametista</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkUlEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmnA/x0aRGGiDTg2Xx2MiTJATErx/88VqnC8YHsfCkaWA6nFawDMZnRMtAH/r8f+/39KAxUDxYg2QEZe7b+5jSucD2KDxAga8GA6AoM0YGODMFEG4MM4DSAFUy0XAwBWeXNm7SnJDgAAAABJRU5ErkJggg==" alt="Cartão SD: Táxi"></div>
+      <h4>Cartão SD: Táxi</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala o Táxi: voar até alguém, buscar alguém e pôr Pokémon para trabalhar.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Membranas de phantom</span><span class="chip">4 Barras de ouro</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlUlEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmmA4tTfRGGCBpw9f+n/nAVLUTBIDK8BYlKK/+U6noIxSINc/Ir/m50CwRjEBotB5UFqiTKgt38SGJNlgE5A5f+Uin4wBrFJMgAXIGiAdNU5OEYHyHJEGYAP4zSAFEy1XAwARAB50Od+GWwAAAAASUVORK5CYII=" alt="Cartão SD: PC"></div>
+      <h4>Cartão SD: PC</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala o PC: o seu PC Pokémon de qualquer lugar.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Pérolas do Fim</span><span class="chip">4 Diamantes</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhElEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmnAf7c2ojDxBgDB+09fiDNATErx/xuHKhQMAg+evsQQB6nFawA2AHIJ0QaAbAVhmEYQ++KNe8QbQLYXrljmomCYzejiRBuAC+M0gBRMtVwMAM2+iW5YswTZAAAAAElFTkSuQmCC" alt="Cartão SD: Cura"></div>
+      <h4>Cartão SD: Cura</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala o Curar: cura a equipe de longe.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Maçãs douradas</span><span class="chip">4 Fatias de melancia reluzente</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApklEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmnAC2NjojBBA/xUNf836OiiYJAYXgPEpBT/X9bXB2OQhvMv/vy/9Pn7/9exhv+PRjqBxWDyILVEGQDCTy1NwZhkA/ptHVAwyQY4d0z773vhIRiD2EQZsFdLC4xBAaZtYIGCQWIweYIGEMI4DSAFUy0XAwATS0zqhdDVrwAAAABJRU5ErkJggg==" alt="Cartão SD: PokéInfo"></div>
+      <h4>Cartão SD: PokéInfo</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala a PokéInfo: a enciclopédia com onde cada Pokémon aparece.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Livros</span><span class="chip">4 Esmeraldas</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsElEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmnA30gGojBRBuzdf/j/nAVL/+87dBzMJmiAmJTi/2eBDGAM0pBi7/rfytH7f11b///oOUlgMZg8SC1eA0C2gjSC8K4rR/5POTwfLEa0ASCng2yHuQDkGpAY0QaAQHZBBdwAEBsECBpw3oMBBcMAujjRBuDCOA0gBVMtFwMA+KFhYu11Rp4AAAAASUVORK5CYII=" alt="Cartão SD: Radar"></div>
+      <h4>Cartão SD: Radar</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala o Rotom Radar: Pokémon por perto e alerta de espécie.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Bússolas</span><span class="chip">4 Olhos do Fim</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgklEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmkAw4S5RGGCBsAALj5WA8SkFP8zNPfD8aHTV7CyQRislpABD56+/H/+xR8wBrHJMmDxna9gTJYB5HmhtAGM4YGGg0/QAEIYpwGkYKrlYgDdoGUI95U3sQAAAABJRU5ErkJggg==" alt="Cartão SD: Drone"></div>
+      <h4>Cartão SD: Drone</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala o Drone: um Rotom que voa e escaneia Pokémon de longe.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Membranas de phantom</span><span class="chip">4 Lunetas</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtElEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmlAiexKojBRBly78+j/g6cvwRjEJmiAmJTi/yzpWWAM0gAClbdf/L/0+fv/Vxff/d81/wxcHqQWrwEgW0Ea9YPj/sfEp4INOL39BvEGgBSDNIE0gzDIsC03HxFvAMi5IANAAKQZ5BWQtwgaEC/RBcfogYgsR5QB+DBOA0jBVMvFAL6tcK82z4WdAAAAAElFTkSuQmCC" alt="Cartão SD: TMs"></div>
+      <h4>Cartão SD: TMs</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala a TM Cloud: ensina TMs à distância.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Blocos de lápis-lazúli</span><span class="chip">4 Diamantes</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmUlEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmlAiexKojBBA8xtXP8HR6WgYJAYXgPEpBT/Z0nPAmNtA4v/Vo7eKBgkBpMHqcVrgLK6PliDU1X+f5uGHjAbJEa0ATAX2KUUgDHJLiDbC/ESXWAsI6+GFcPkCRpACOM0gBRMtVwMAGFGOX9YQgtsAAAAAElFTkSuQmCC" alt="Cartão SD: Baú do Fim"></div>
+      <h4>Cartão SD: Baú do Fim</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala o Ender: o seu baú do Fim em qualquer lugar.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Olhos do Fim</span><span class="chip">4 Obsidianas</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgklEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmnA7MocMMYFYPJ4DQCBWAfz/+vmz8ag8RogJqX4vzcvGWwASPG182cxaJA8CIPU4jUAlwuINmDgXFCXHInXBSB5EMZrADEYpwGkYKrlYgAv7Hz64DP5egAAAABJRU5ErkJggg==" alt="Cartão SD: Bancada"></div>
+      <h4>Cartão SD: Bancada</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala a Bancada: crafting 3×3 no celular.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Bancadas de trabalho</span><span class="chip">4 Blocos de ouro</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAf0lEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmnA/x0aRGGiDKhuaEfBBA0Qk1L8/3OFKhiDwJFTF+H44ZMXYDGYPEgtSQbAANkGUOQCZEDQgAfTofjpS+wYKk/YAAIYpwGkYKrlYgAbBpWIHPQ73QAAAABJRU5ErkJggg==" alt="Cartão SD: Notas"></div>
+      <h4>Cartão SD: Notas</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala as Notas.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Livros e penas</span><span class="chip">4 Barras de ouro</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAiUlEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmnATR0dojBRBsSra/9/amkKxiA2QQPEpBT/H9PQAONPc2ZhxTB5kFq8BoDA2fOXUDAIkG3Aj7NnKDOAaBdsUlGB40Onr6BgZDmiDMCHcRpACqZaLgYAf25sQ2kkIdQAAAAASUVORK5CYII=" alt="Cartão SD: Calendário"></div>
+      <h4>Cartão SD: Calendário</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala o Calendário, com lembretes.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Relógios</span><span class="chip">4 Papéis</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkklEQVR42mNgoBaoaJnynxAmaICOicP/b0cccNJ4DSHGABCN0xCYARsa5PDSOA2BGUAMxmmAjV8YUZigASAwZ8FSFAwCeA0Qk1L8b+7uD8YgYOXoDcau8UFgDAIweZBaggY8ePry//tPX8D4//FpA2DAodNXwIaA8P9+PeIMMLR3h2N0gCxHlAH4ME4DSMFUy8UAUZZmsVEXyC0AAAAASUVORK5CYII=" alt="Cartão SD: Calculadora"></div>
+      <h4>Cartão SD: Calculadora</h4>
+      <div class="meta">Incomum · empilha até 16</div>
+      <p>Instala a Calculadora.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Cartão SD virgem</span><span class="chip">4 Comparadores</span><span class="chip">4 Barras de ouro</span></div>
+    </article>
+  </div>
+
+  <h3 id="hub-blocks">Lojas e bounties</h3>
+  <p class="sub">A economia do servidor, paga em PokéDollars.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABXklEQVR42qWRu04CURCGz0MYKwtQ2G0wRARU9rCwSkxsFK8Ja0BQ4o1463gERbwkRuI14mNY2tFIZUFBLK0sttnGGH/3zEajxpgsFF/+mZMz/5mZw578fgiAd8Jpzuo+HwSG8UI4zds3uJNlCBqNR8JpTh2EPJ3kJtRpzvrcHWgHluIelHMKfDzpiPN1DbND3WDzUS/ScRldUhDNUU76zAOEiPWqfabXDNJPRM1EyGV3cLOZoMNaoJfUNE1CxMWaTsorTTJ5fbANj/NRJMOWQVqVUFmNgyfzP174D3H3ZFnFzKA1QtZqZTcTwdXOmCMOFzmmBtxgOU3GfVlvCRohpXgwHnS1BC1Rt5Z4tBTFZWEYxel+4nY7gbM1DW/1OHG9MYLTlRi1fZDjFAtohLTqpeLSQoSWuWepuCgKYVS/TKpbCTLazyooWVwUNMxFesAyMYn+9Dei6K/4O5NhNz4ADPo+CWildLkAAAAASUVORK5CYII=" alt="Loja do Servidor"></div>
+      <h4>Loja do Servidor</h4>
+      <div class="meta">Épica · só no criativo</div>
+      <p>A loja oficial: estoque infinito, colocada e quebrada só por quem está no criativo, como um bloco de comando.</p>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABVklEQVR42mPQLnj+H4T///8HxqTyGTQyrv0H4Q8f3oAxqXzKDVCJPfAfhG/cuALGpPLBLjBVEQObBqJJ5TMYKor8pwQzxNmr/Z+cZv9fxyaAJNwVb/Xf31ThP0OEtcr/WAf1/zJqJv/vuNmA6Wc2RmAMYkctgIhFnfgApmEYpCfEQuk/QyzQBe1xlmDBE0a6YPrr169gDGJXnIgC0zbT7oAN+XUWYuDEFFuIC6JsVf/3J9v+twlIQbEBHwap7U6w/h9srggJAxBnTqEnSXhWthPECzF2qv8P9kSRhQPNgC6ItFH572eiQBYGGxANDIM5OU7/O4HRMjXdHhwe8/NcgFFr9//POQcwnp/n/L8zzur/jEzH/wvyXYBRaP1/eqbD/1BLqBdAsQAypCLY+H9fks3/hUBFII1HeuTAGMQGWQDCs4F+7060/t8Rh5YOsGGYC3DJg7wAAGmARPC5dKd5AAAAAElFTkSuQmCC" alt="Loja de Jogador"></div>
+      <h4>Loja de Jogador</h4>
+      <div class="meta">A sua barraca</div>
+      <ul class="wide">
+        <li><b>Vende:</b> os jogadores compram da sua loja. <b>Compra:</b> eles vendem para ela.</li>
+        <li>O <b>caixa</b> guarda o dinheiro que paga quem vende para você.</li>
+        <li>Aceita itens exatamente como estão (bússola de lodestone, mapa, livro, item renomeado ou encantado): só um item idêntico vale.</li>
+      </ul>
+      <div class="recipe"><b>Receita</b><span class="chip">3 Lã</span><span class="chip">2 Barras de ouro</span><span class="chip">Baú</span><span class="chip">3 Tábuas</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABg0lEQVR42p1TPU8CQRDllxgLYii08GJjJJYm8nkKJMbIX6CmU1BRlChiQk1NjYCKCgQVVBprKmMs7WgMybhv9IbbeI0ULzuz2Xnz5mNdG0tuii/PTAwXCD5uV+ggvvgvIGZ1fuqHoH8eo+v9IDWzYeqeRqh9ZFIvH6VW1qT73BrltgyqpvxUTwfExikEV3tB+nzvMjzJgdjAxY6Pvt4SjIFhiI1kQvB4ss6PKx63Btw9nUUlyI5a2j8mgGPPagekIqCc8wrgayXcHYYlYGDMMSy/rsidFECZEKBOe7Cd5EGV11QJUCYSIfPlbkBXgM5zAz2zNBqNGLCtEobDIcNbNsXWelBN+USyRWD5N5kQBxSLJQF8jFII2scmP04mNrUTALmV1Q6oFoKGyvLaKTmioRbMSUEjExwTPBeiLBXbhwVB3djOXj7Cp5MCEGurjKag0yAC+0shxve83t3+H2ibiI+BESFjZdtHLyoQKjDelvoXHfUfar/7j/nD1j5TaGF6IoDgG+CBmw5q4aJ0AAAAAElFTkSuQmCC" alt="Quadro de Bounties"></div>
+      <h4>Quadro de Bounties</h4>
+      <div class="meta">Uma lista para o servidor todo</div>
+      <ul class="wide">
+        <li>Todos os quadros mostram a mesma lista. Peça um item ou um Pokémon e ofereça uma recompensa.</li>
+        <li>Defina quantas pessoas podem cumprir e um prazo real; cada uma que terminar recebe.</li>
+        <li>Quem postou revisa a entrega; vagas não usadas voltam no fim do prazo.</li>
+      </ul>
+      <div class="recipe"><b>Receita</b><span class="chip">6 Gravetos</span><span class="chip">2 Papel</span><span class="chip">Livro e pena</span></div>
+    </article>
+  </div>
+
+  <h3 id="hub-apps">Apps</h3>
+  <p class="sub">Os marcados "de fábrica" já vêm instalados. Os outros precisam do Cartão SD do app.</p>
+  <div class="apps">
+    <article class="app">
+      <div class="ic" style="background:#25D366"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAPElEQVR42mNgGHTgPwFAkWa8hvwnEeA0wMrRG4zxsWlrADHg0Okr5IcDTs3EGEJQM7oBFCUiilIhw8gCACZeUjihunLQAAAAAElFTkSuQmCC" alt=""></div>
+      <h4>ZapZap<span class="free">de fábrica</span></h4>
+      <p>O chat do servidor, com conversas, grupos e o grupo global.</p><ul><li>Pix: manda PokéDollars para a pessoa.</li><li>Envia a sua localização, ou a localização ao vivo por 10 minutos (quem seguir vê você andar).</li><li>Chamada de voz e sala de voz do grupo global pelo Simple Voice Chat.</li><li>Chama para batalha, propõe troca de Pokémon ou voa até a pessoa.</li><li>Manda a ficha de um Pokémon e caminhos gravados no Mapa.</li><li>Canal &quot;Spawns&quot; com os anúncios de Pokémon raros.</li></ul>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#E53935"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVklEQVR42mNgGJRARl7tPzZMtManlqZYMUGD8GkGYRDAaQAhzQQNwWYALi/hNAAdwwBRAYqsAV0jNnGiDMAF8AYk2ZqRw+HQ6SsYGkFiJCcoklPi0AQAltoTJI2NYVIAAAAASUVORK5CYII=" alt=""></div>
+      <h4>Pokémon<span class="free">de fábrica</span></h4>
+      <p>A ficha completa da sua equipe.</p><ul><li>Base, IV, EV e valor final de cada atributo.</li><li>Manda a ficha no ZapZap ou dá o Pokémon para outro jogador online.</li></ul>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#FF7043"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAARElEQVR42mNgGHTgPwFAlAFWjt5YMdkG/D+lQb4BIM1kG4CsmWQDYJopcsHAegE59CmORpINoDglwsCh01fAmCQD6A4AOikWGAGx2UIAAAAASUVORK5CYII=" alt=""></div>
+      <h4>Rotom<span class="free">de fábrica</span></h4>
+      <p>O assistente do celular, com dicas do que dá para fazer.</p>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#1565C0"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAPklEQVR42mNgGJTgPw5AkWaiDEFX/NTSFIyJNgSbZmyG0McAsrxAcSBSJRpxGUJRgiJZ46HTV/5jwwzDEwAAvVonMKPuGEEAAAAASUVORK5CYII=" alt=""></div>
+      <h4>Mapa<span class="free">de fábrica</span></h4>
+      <p>GPS com rota até o destino.</p><ul><li>Busca de biomas e estruturas (liberada por um OP).</li><li>Grava caminhos andando e segue de novo, na ida ou na volta.</li><li>Rota segura que desvia de penhascos e água; integração com o Xaero.</li></ul>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#1565C0"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAN0lEQVR42mNgGLTgPxogWTMxYtQ34D+RgH4GOC39CsYDYwBMMzZD6OcFkgPx0Okr/4nBDMMLAACfmE1O+j3iLAAAAABJRU5ErkJggg==" alt=""></div>
+      <h4>Loja de apps<span class="free">de fábrica</span></h4>
+      <p>Instala apps dos Cartões SD e organiza a tela.</p><ul><li>Ordem, mostrar ou esconder, apps do relógio e atalhos 1 a 8.</li></ul>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#546E7A"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAPklEQVR42mNgGLTgPxogSRMuAwga9p9IQJLTidaMTbGVozcYE2UQLs24DKG9ASR7geJApEo0UpyQKE7KAwIAO+aTzP3JocIAAAAASUVORK5CYII=" alt=""></div>
+      <h4>Ajustes<span class="free">de fábrica</span></h4>
+      <p>Cor do celular, braço do relógio, rota segura e outras preferências.</p>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#E1306C"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAPElEQVR42mNgGF7gPxIgRQ5DAbpCfHJ4DcAHBtaAQ6evEB8ORGsmxhCCmvEZQrRmbIaQrBnZELI1Dx0AACG8QyAuJo/uAAAAAElFTkSuQmCC" alt=""></div>
+      <h4>Social<span class="need">Cartão SD</span></h4>
+      <p>A rede social do servidor.</p><ul><li>Posts com fotos, perfis e seguidores.</li><li>Siga alguém para batalhar e trocar à distância.</li></ul>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#F9A825"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWElEQVR42mNgGLTg/ymN/zLyamAMYpOsGRsmWrPT0q9gDNOIzCfKZnwG4DQEl7OJ9g4ssIilqe8CsAQIENIMVYM1HGDxDsKkyKEo6pq2GKcBuOSo54KhCQCide+1dKx4dwAAAABJRU5ErkJggg==" alt=""></div>
+      <h4>Táxi<span class="need">Cartão SD</span></h4>
+      <p>Voe até alguém, mande buscar alguém, ou ponha o seu Pokémon para trabalhar.</p><ul><li>Mostra velocidade e tempo de chegada de cada táxi.</li><li>O dono ganha a cada corrida, mesmo offline.</li></ul>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#1E88E5"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAATElEQVR42mNgGDTgP4kAqwFWjt5EYbwGyMWvgOOnlqZgjCxGtAEwzeiGEG2AjLwaCibZAHRAsgHIhpAUBhTFAkXpgJCBVEuRDMMPAAC9YlsSmV7RRAAAAABJRU5ErkJggg==" alt=""></div>
+      <h4>PC<span class="need">Cartão SD</span></h4>
+      <p>Abre o seu PC Pokémon de qualquer lugar.</p>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#EC407A"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMklEQVR42mNgGLTgPxqgyIBDp68MBQP+kwgoMgCriyg2ACSIjNE1oOPhGI2EwmTwZjoASxcyBFJqvMsAAAAASUVORK5CYII=" alt=""></div>
+      <h4>Curar<span class="need">Cartão SD</span></h4>
+      <p>Cura a equipe inteira de longe. Espera de 5 minutos entre usos.</p>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#D32F2F"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWElEQVR42mNgGDRARl7tPykYqwFPLU2JwngNQAdgsVMaYDptdxZxBjgt/frf98JDuAEkuwBkAAiTbQC6F0gygOJAtHL0xouJMgAUgNgw/Qwg2wsUJeUBAwC80TisXwaObgAAAABJRU5ErkJggg==" alt=""></div>
+      <h4>PokéInfo<span class="need">Cartão SD</span></h4>
+      <p>Enciclopédia Pokémon: tipos, golpes e onde cada um aparece.</p>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#E65100"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR42mNgGJTgPw5AtEYrR284PnT6CpxN0CB0zegGpO3Owm0AsuanlqYYBoA0gzDMJUTZDjMAppmgASDF6BibOMkuQBcj2wBY2BAVkLhcQDAaKUoHFKfEoQkAzOE0yNxytRQAAAAASUVORK5CYII=" alt=""></div>
+      <h4>Rotom Radar<span class="need">Cartão SD</span></h4>
+      <p>Mostra os Pokémon por perto.</p><ul><li>◯ rastreia uma espécie: você é avisado quando ela aparecer.</li></ul>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#00838F"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAS0lEQVR42mNgGD7gPxogVR4ODp2+8p8cORRF2BTiEsdpCDogWjOyf52WfgVjgv7GZgBIo++Fh2AMM4RoAyjyAsWBSHY0Ui0hDT0AACHGvu8xLFTBAAAAAElFTkSuQmCC" alt=""></div>
+      <h4>Drone<span class="need">Cartão SD</span></h4>
+      <p>Um Rotom drone que você pilota (tecla N) para explorar e escanear Pokémon de longe.</p><ul><li>Alcance de 48 blocos; com um Rotom fundido, voa na forma dele.</li></ul>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#6A1B9A"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYUlEQVR42mNgGJTg0Okr/7FhojXiAgQNQtfse+EhGKMbQrbm1e57wBirIcgGwDTLyKuBMckGgABIo5WjNxgjG4LTG1QxAOZEZEOQNcO8RrQBuAKV6JggSTNVEhLFSXlAAABF+6QITt2jOAAAAABJRU5ErkJggg==" alt=""></div>
+      <h4>TM Cloud<span class="need">Cartão SD</span></h4>
+      <p>Ensina TMs aos seus Pokémon à distância. Precisa do TMCraft.</p><ul><li>Conecte uma Move Tutor Table com Shift + clique direito nela.</li></ul>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#6A1B9A"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAQklEQVR42mNgGDRARl7tPykYqwFd0xYThXEaYOXoTRSmnwG+Fx6CMdEGoOO03VlgA4gORIpdMPgCkWQDKEqJQxcAADm45ppb8HfGAAAAAElFTkSuQmCC" alt=""></div>
+      <h4>Ender<span class="need">Cartão SD</span></h4>
+      <p>Abre o seu baú do Fim de qualquer lugar.</p>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#8D6E63"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJElEQVR42mNgoAb4TwbAMCDWwRyOieEPQgNGw2A0DCgOgwEFAHtC8nPPdojIAAAAAElFTkSuQmCC" alt=""></div>
+      <h4>Bancada<span class="need">Cartão SD</span></h4>
+      <p>Uma bancada de trabalho 3×3 no bolso.</p>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#F9A825"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAP0lEQVR42mNgGHTAytH7Pz4aL/gPBCCF+GgQwGsAMQCvAV3TFuPEA+sCog0YhmFAsgEUueDQ6Sv/icGDK/MBAABckQgmPDTbAAAAAElFTkSuQmCC" alt=""></div>
+      <h4>Notas<span class="need">Cartão SD</span></h4>
+      <p>Bloco de notas pessoal.</p>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#C62828"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAASElEQVR42mNgGHRARl7tPzlyYPDU0vQ/SBGIxoZhcngNIAbjNOA/kQCvAVaO3v+RaWxiA+cCkP8H1gW0D4NDp6/8JwYzDC8AAGh3TfWk8iWrAAAAAElFTkSuQmCC" alt=""></div>
+      <h4>Calendário<span class="need">Cartão SD</span></h4>
+      <p>Calendário do jogo com lembretes.</p>
+    </article>
+    <article class="app">
+      <div class="ic" style="background:#37474F"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOElEQVR42mNgGFTgP5EArwFWjt54MVkGpO3OAmOyDSDJBRSHwaHTV8AYnf2/Xw+CaW7ASPfC0AQAy3Ru8h5OBzEAAAAASUVORK5CYII=" alt=""></div>
+      <h4>Calculadora<span class="need">Cartão SD</span></h4>
+      <p>Calculadora para as contas da loja.</p>
+    </article>
+  </div>
+
+  <div class="feature" id="hub-taxi">
+    <div>
+      <h4>Táxi: escolha pelo tempo de chegada</h4>
+      <p>Qualquer jogador pode colocar um Pokémon voador para trabalhar como táxi e cobrar por corrida. O Pokémon sai da equipe e espera na garagem: ninguém, nem o dono, usa ele até retirar. O dono recebe a cada corrida, mesmo offline.</p>
+      <ul>
+        <li><b>Velocidade:</b> vem do atributo Speed do Pokémon (já conta nível, IVs, EVs e natureza), de 10 a 34 blocos por segundo.</li>
+        <li><b>Na hora de escolher:</b> cada opção mostra velocidade, tempo de chegada, preço e dono. A lista vem do mais rápido para o mais lento, e o mais rápido disponível ganha a etiqueta <b>★ mais rápido</b>.</li>
+        <li><b>Ir até alguém ou buscar alguém:</b> a pessoa precisa aceitar. Na busca, o Pokémon chega em uns 10 segundos, seja qual for a distância.</li>
+        <li><b>Durante o voo:</b> a barra mostra distância, tempo e velocidade. Agache para pular.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Voo estável</h4>
+      <ul>
+        <li>O voo carrega os chunks à frente. Se o terreno ainda não carregou, o Pokémon desacelera ou espera no ar em vez de ficar para trás.</li>
+        <li>A rota segura (em Ajustes) desvia de penhascos e de água.</li>
+        <li>Também dá para voar no seu próprio Pokémon, sem pagar.</li>
+      </ul>
+      <h4 style="margin-top:22px">Mapa e rotas</h4>
+      <ul>
+        <li>Procura biomas e estruturas próximos, quando um OP libera com <code>/biomehub true</code> e <code>/structurehub true</code>.</li>
+        <li>Grave um caminho andando e siga de novo, na ida ou na volta. Mande o caminho gravado pelo ZapZap.</li>
+        <li>Integração com o Xaero's Minimap. <kbd>K</kbd> para de seguir a rota.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="hub-keys">Teclas</h3>
+  <p class="sub">Todas podem ser trocadas em Controles, na categoria SlowzHub.</p>
+  <div class="keys">
+    <div><kbd>Y</kbd> Abrir o smartphone</div>
+    <div><kbd>U</kbd> Abrir o smartwatch</div>
+    <div><kbd>N</kbd> Rotom Drone</div>
+    <div><kbd>K</kbd> Parar de seguir rota</div>
+    <div><kbd>Enter</kbd> Abrir notificação</div>
+    <div><kbd>Backspace</kbd> Fechar notificação</div>
+    <div><kbd>—</kbd> Atalhos 1 a 8 (sem tecla de fábrica)</div>
+  </div>
+  <p class="note">Comandos de OP: <code>/social delete</code>, <code>/social ban</code> e <code>/social unban</code> moderam o app Social; <code>/biomehub</code> e <code>/structurehub</code> liberam a busca do Mapa. Os anúncios de spawn do Spawn Notification também chegam no canal "Spawns" do ZapZap.</p>
+</div></section>
+
+<section class="mod" id="battle"><div class="wrap">
+  <div class="modhead"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxYjFlMjMiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMiAzMmEyMCAyMCAwIDAgMSA0MCAweiIgZmlsbD0iI2Q3MjYzZCIvPjxyZWN0IHg9IjEyIiB5PSIyOS41IiB3aWR0aD0iNDAiIGhlaWdodD0iNSIgZmlsbD0iIzFiMWUyMyIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjciIGZpbGw9IiMxYjFlMjMiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt=""><div><div class="tag">Versão 2.5.0 · cliente e servidor</div><h2>SlowzBattle</h2></div></div>
+  <p class="lede">Uma tela de batalha limpa para o Cobblemon, que mostra tudo o que está acontecendo no campo e ajuda a escolher golpe e troca. Não adiciona itens.</p>
+
+  <div class="feature">
+    <div>
+      <h4>HUD de batalha</h4>
+      <ul>
+        <li><b>Clima e terreno</b>, com os turnos que faltam: sol, chuva, areia, granizo e neve; terreno elétrico, de grama, nebuloso e psíquico.</li>
+        <li><b>Efeitos de campo:</b> Trick Room, Gravidade, Magic Room, Wonder Room e outros.</li>
+        <li><b>Mudanças de status</b> de cada Pokémon: Atq, Def, AtqE, DefE, Vel, Precisão e Evasão.</li>
+        <li><b>Condições de cada lado:</b> Reflect, Light Screen, Aurora Veil, Tailwind, Stealth Rock, Spikes, Sticky Web e mais.</li>
+        <li><b>Efeitos no Pokémon:</b> confusão, Substituto, Provocado, Encore, Perish Song, Leech Seed e dezenas de outros.</li>
+        <li><b>As duas equipes</b>, com quem já desmaiou.</li>
+        <li>Uma tecla (sem padrão, em Controles) alterna entre este HUD e o original do Cobblemon.</li>
+      </ul>
+    </div>
+    <div class="hud" aria-label="Exemplo do HUD">
+      <div class="row"><span class="p w">☀ Sol forte · 3 turnos</span><span class="p t">Terreno de Grama · 4 turnos</span><span class="p f">Trick Room</span></div>
+      <div class="row"><span class="p s">Turno 6</span><span class="p s">Rival: Stealth Rock</span><span class="p s">Seu lado: Reflect</span></div>
+      <div><b>Garchomp</b> <span class="up">Atq +2</span> <span class="dn">Vel −1</span><div class="bar"><i style="width:64%"></i></div></div>
+      <div class="mv">
+        <span>Earthquake<em class="se">Super efetivo (2x)</em></span>
+        <span>Dragon Claw<em class="ne">Pouco efetivo (0,5x)</em></span>
+        <span>Fire Fang<em class="im">Dano normal</em></span>
+        <span>Swords Dance<em class="im">Status</em></span>
+      </div>
+      <div style="font-size:12px;color:#9aa3b2">Exemplo ilustrativo</div>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
+    <article class="card plain">
+      <h4>Barra de ações</h4>
+      <p>Cada golpe mostra se é super efetivo, pouco efetivo ou se não afeta o rival. Botões para Mega Evolução, Golpe Z, Dynamax, Terastalizar e Ultra Burst, além de Pokébola (batalha selvagem), Trocar, Fugir e Desistir. <kbd>R</kbd> abre a escolha.</p>
+    </article>
+    <article class="card plain">
+      <h4>Barra de troca</h4>
+      <p>Para cada Pokémon da equipe: vantagem, desvantagem, misto ou neutro contra o rival em campo, com qual golpe ele ataca melhor e quanto dano pode receber.</p>
+    </article>
+    <article class="card plain">
+      <h4>Team Preview</h4>
+      <p>Um jogador pede e todos precisam aceitar: as equipes completas dos dois lados ficam visíveis, mesmo os Pokémon que ainda não entraram. Precisa do SlowzBattle 2.4 ou mais novo em todos.</p>
+    </article>
+    <article class="card plain">
+      <h4>Velocidade da batalha</h4>
+      <p>Clique para escolher de 1x a 4x. A batalha anda na menor velocidade escolhida entre os jogadores.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="mod" id="camera"><div class="wrap">
+  <div class="modhead"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA50lEQVR42u3YMQ4BQRSH8TmEgkJsQSVbSSQm0WyiUVAp0DuKwhFUapdwDb29x9OaKcy+vER21vcl/9Ju9lfMwjkiIiKihu0OJ7EMAAAAyDu/XIll2vs9vRfNAAAAAFvrzV66PAAAAOB780Uln5uWM9Out7tp1vuPikkwAAAAQAdw9GPV4gfoFd60+Hqp+8vrEgwAAAD47SGYeqBHLcHK7TlY6vOtfwsAAMCfAWgPvfiBtQDaL0oAAABAuw5BK0D2bwEAAMgMILcfQ/EAAAAA/hQFAAAAmgP0B0Pp8gAAAAAiIiIiIiL3BhisMtLCWVlSAAAAAElFTkSuQmCC" alt=""><div><div class="tag">Versão 1.0.0 · servidor e cliente</div><h2>SlowzCamera</h2></div></div>
+  <p class="lede">Uma câmera fotográfica de verdade: tire fotos do jogo com zoom e filtros, pendure em molduras na parede, guarde em álbuns e faça cópias. Feito do zero para Fabric, inspirado no Camera Mod.</p>
+  <div class="grid">
+    <article class="card big">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAiElEQVR42mNgGFQgNCrtPzIm2QArW9f/yBhZ7oaV1X8YxtDo5Rf5nxwMN8DM0um/tq4xCp61YBUKRpeXV1BFNSDaSgWOQRpEFKxQMEgMJv//cRemAcimwzTtf/L/v65/G5yP1wXITodpAGlGNgDZK0S5AN0AqoUBCON1AcmxICEp+58czDA8AABt8fMgWNaZVgAAAABJRU5ErkJggg==" alt="Câmera"></div>
+      <h4>Câmera</h4>
+      <div class="meta">Cada foto gasta 1 papel</div>
+      <ul class="wide">
+        <li><b>Clique direito</b> liga o visor, com grade de enquadramento. Clique de novo para fotografar (1,2 s entre fotos).</li>
+        <li><b>Roda do mouse:</b> zoom de 1x a 10x; a mira fica mais lenta com zoom.</li>
+        <li><b>Agachar + clique direito</b> abre os 8 filtros com prévia: Nenhum, Preto e branco, Sépia, Dessaturado, Superexposto, Saturado, Desfocado e Invertido. O filtro aparece ao vivo no visor.</li>
+        <li>Na mesma tela dá para enviar uma imagem do seu computador, se o servidor permitir.</li>
+      </ul>
+      <div class="recipe"><b>Receita</b><span class="chip">Botão de pedra</span><span class="chip">4 Barras de ferro</span><span class="chip">Vidro</span><span class="chip">Redstone</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWUlEQVR42mNgoBb4/O7Jf2Lx3Wsn/mM1oP7If6IwWQb8f5AGxrQ1YPmN/0Rh+hhQfTkfBRNlALIGn/UBKBhZDqcB6JpwYdoZQHFKHFgDbl468p9YjNUAcgEAh7osvbQQeLwAAAAASUVORK5CYII=" alt="Foto"></div>
+      <h4>Foto</h4>
+      <div class="meta">Sai da câmera</div>
+      <p>Guarda a imagem, quem tirou e quando. Clique direito para ver em tela cheia.</p>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAATElEQVR42mNgoAZYUWL/nxwMN6ArSvs/ORjDgI9vHhGF8RpQf+Q/XkyWAf8fpIHxwBlAkhd81gfgxSPBAIoSEtlJOc5a6j85mCo5GQCcJfyUhYxjQQAAAABJRU5ErkJggg==" alt="Moldura de foto"></div>
+      <h4>Moldura de foto</h4>
+      <div class="meta">Até 8 × 8 blocos</div>
+      <ul class="wide">
+        <li>Coloque na parede e clique com uma foto para pendurar.</li>
+        <li>Clique com a mão vazia para mudar o tamanho e escolher entre preencher ou mostrar a foto inteira.</li>
+        <li>Agache com a mão vazia para tirar a foto.</li>
+      </ul>
+      <div class="recipe"><b>Receita</b><span class="chip">8 Gravetos</span><span class="chip">Papel</span><span class="chip">rende 2</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVklEQVR42mNgoBbw0hL7D8INAXpEYZwGZNsr4cUvDkX999eTIN8AECbKgM/vnmDFJBlQf+Q/Cqa/AT7rA1AwyQZQHAYUGUBRNIISCz5Mn4RE/6RMLgAAZGJubZP0IM0AAAAASUVORK5CYII=" alt="Álbum de fotos"></div>
+      <h4>Álbum de fotos</h4>
+      <div class="meta">54 fotos</div>
+      <ul class="wide">
+        <li>Agache e clique direito para guardar fotos; clique direito para folhear.</li>
+        <li>Coloque num atril: quem clicar folheia o álbum. Agache para pegar de volta.</li>
+      </ul>
+      <div class="recipe"><b>Receita</b><span class="chip">Livro</span><span class="chip">Couro</span><span class="chip">Linha</span><span class="chip">sem formato</span></div>
+    </article>
+    <article class="card plain">
+      <h4>Cópias de foto</h4>
+      <p>Na bancada, 1 foto + papéis viram o mesmo número de cópias, e a original continua com você.</p>
+    </article>
+    <article class="card plain">
+      <h4>Opções do servidor</h4>
+      <p>Em <code>config/slowzcamera.properties</code>: se a foto gasta papel, se pode enviar imagens do computador e a resolução máxima (256 a 2048, padrão 1280).</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="mod" id="furnaces"><div class="wrap">
+  <div class="modhead"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAChUlEQVR42u3bO09TYQDG8X6OLn4EFxcnBAIaJSZiS+9QaCfj4OTi5OLOAJgqEKLoADEhOniL0AK9t5a2QKFc23oD/AzYyfR5TvISE0Ka+Ay/hXPKOeff5M0573tqu/rk8en/zKYACqAA8Ifhb7vo+x4IHdXA4P4mcCajILBTBv5qCXRPPQWO5mdaDTd2wODeBnAkloCnlAHur0mgAAqgAOYAA9lVo5GfB8C/VTTyVdaAMxUD1yZGgW+zAJzpZcDH927kgbuQAqGjQ6AACqAA5gDB2jbgQY4HJT6gr1IArlwc8KDa83IKeIppwINef+wTin4EIz/2AQ+qCqAACmAO4F3PgYHMCgjsroMrjx4C3p+3Dx1UgOXz2RXA2x3xRRA6roHwSR3wF6QACqAA5gB9b+dB7+w06Hv3BvCNzK2FOdDzYhLcfr8AuiYnQGdkDNyYmwW9r2ZA1/Nx0PlsDPAgqwAKoADmAJYJjlQUBJqTGK06xkfBnaUPgG9c7q5+AXzjwhMu/DDlyicABw7WqyBQLQMFUAAFMAfghxm+0bj84H5b4y/QU8wABVAABTAHcK+lgCOxCOx2e1vjhzGehFUABVAAc4Dw7wbgxc52DxA6roNgc+K2lQIogAKYA/CExvXXM4APmLxpA6eRS8Cy/R6ybC92gLP+P59P93QE8ASPAiiAApgD9C9/BryQwQfkE+IL4As+7/35fPh8PaUsUAAFUABzAFc+DviFCEuAC75g3l8BFEABzjdA6Nch8JZzwBLggi/4rBshZzoG/NtFoAAKoAD/9rI0L4wMHW4BfgmJFyL4xooXR/lhhRc3eaEjfNIA/IMIy/nSoKgACqAA+uGkAiiAAvz1B5kdBWkoNdY2AAAAAElFTkSuQmCC" alt=""><div><div class="tag">Versão 1.1.0 · servidor e cliente</div><h2>SlowzFurnaces</h2></div></div>
+  <p class="lede">Fornalhas em níveis, cada uma mais rápida que a anterior, e kits que melhoram a fornalha no lugar sem perder o que está dentro. O combustível por item é o mesmo da fornalha comum: só fica mais rápido.</p>
+
+  <h3>As fornalhas</h3>
+  <p class="sub">Cada nível se faz com a fornalha do nível anterior no centro da bancada. A velocidade é comparada a uma fornalha comum.</p>
+  <div class="tiers">
+    <article class="tier">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABvklEQVR42qWT3S/CYRTH+zu6cWVz4UqjqbZKFL1sGMa8jI0iExF5+wdwgRltWGzmMtQsI+8vQ4jVH3Sc70m/2Ky1dXE6z/N7zvk85/mek2rWWkmlmAo/CV8D3fqt9Dpjp6vxBnqZbqKbCSvFRy0U6tLK/thjkjPY17yT0guuPOB91kFnHIyk6LCZPnj/zEkI3OvVyTrJ8IdJG0U9ZnqcaqTIkDEPOHKb6MQDM0vS6UgdRdxGSs05ablFIx4Q+AzfDAAuVQB3fpuUD7rPVCHlwZ+P1YtPzTnEA4xnPQUa6S1ozwM2Ompovb1a/FJzFW11aulwwCD7cI+OVlo1tNtdS2F+zg77EJ9vsimA2IhZyk8y9aDfIBVdj2dFxa3Q59RbJ6WvtVVT3GsRYRVATv1BfXlR9hZ0UIzFVgAgowNqtbooQwXQQgFkFl30yQoXC0C1aKsC2O/T0yq/DYcvdhXRdlnWe1VZnzYq3xEDcTFgCgA9xgDhEEFIQPJ/a8R8/AzeH8A9T5kACiRjjRgM23PgVxeg6AUPjQAKJOeegMv+aHDJf6ZPpmKkMQNQGK1KMBQDdsXnSMp9w0hHf7exFPsG4Z0pucVJcHQAAAAASUVORK5CYII=" alt="Fornalha de Cobre"></div>
+      <h4>Fornalha de Cobre</h4>
+      <div class="speed"><b>1,25x</b><i style="width:36px"></i></div>
+      <div class="recipe"><b>Receita</b><span class="chip">Fornalha</span><span class="chip">8 Barras de cobre</span></div>
+    </article>
+    <article class="tier">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABjUlEQVR42qVTSYoCQRDsd3iZp8x93uFpDp79goKo2KC0gh9w7Xbfd8ddux8UEiGWCIMIHqqzsisyKjMyy4pGo/hkWfysViu0Wi1MJhP0ej0cj0dsNhv5+Xwew+EQ+/1emOl0ivl8jn6//yBYLpdoNBrYbrcK8n0fh8NBJOl0GuVyGbPZTP75fBbWdd0HwXg81mG9XtcNzGixWAgUj8e1P51OOi+VSqhWq9jtdg+CIAgEYoqRSEQg2vV6LcsMaLvdrrKr1WoqyRDYtg3HcZBKpZBIJOQXi0XjZzIZxGIx+blcDtlsVtYQ8Aaye56nQ2ZCPZgVy7kLSjGTySQqlcpzCZfLRcqGw+G3VrPZlJiGYDQaqe5QKPTWYtcopCGgMEz/XQJexjIMAUUqFAo6/PuxAOfrZn+tm/W/zX9iOBsU/WkOOBw8JIgBDP5vTwxF5lwYAqrLTojgRTD3xLArnAVDwLlmm0TwIvheAgePU2kIyMY2sp3tdluPiW1iZhxllse3MRgM0Ol09J9YQ/DJugJ1qaZzZHpyEgAAAABJRU5ErkJggg==" alt="Fornalha de Ferro"></div>
+      <h4>Fornalha de Ferro</h4>
+      <div class="speed"><b>1,5x</b><i style="width:40px"></i></div>
+      <div class="recipe"><b>Receita</b><span class="chip">Fornalha de Cobre</span><span class="chip">8 Barras de ferro</span></div>
+    </article>
+    <article class="tier">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB3UlEQVR42qVTyS5EURDt7+iNncTCinSMEbSeu/kIKwtrPkDERkiIEBJDYoOOmTbP8zwl5nmmzWKKo84V75GIdGJRr+6799S5VafqGvIzQvEfM/BzNeLEfF08jvtsOOi24nrUiacZN/a7rPAVR2GzLQlHvTb4BbfgTcBJv13MphM8Tbux22HBarMZm+1JOBUAg7nnzTNhrcWsgi6HHFiqT8CF+G2fRSdYaUzEzZgTOxKw3JCIlzkP3uaT8TjlRkdJFLCUgvNBO64FcyXZPc96lGkEZwN2xbrbaUFWegieZzzKc5+emdGvCPmrEPtHHCpTjaCpMAJdpdGozgnHYGUsGgsilPWURSsNmmRdJ6UQV5UdhppcE/rLY3QC3rjXacWp3NheHInbcZeq8WHSjbnaeHXOf/+wQxHdT7gUXhdRAA9Sb2ZqcEC2IV0hXiOgwmyT0WgMyJgBhddLEEWpdKAEnIuN1m8ithRFqtp5OOYwACVBnz7N8OkX4rR9Yrz5JtVejWBLWsK28JAgBjD4tzUxjzJ4W75vGVB9jrIi+COYa2IupRs/Bmm91Yw7EUYR/BH8VcKdtPl+0qUTsMecd5Jw6jiVZzK6fAsDFbE47LGpTvGR7ctjI+Z9MVkn+I99AEC9dozin01IAAAAAElFTkSuQmCC" alt="Fornalha de Ouro"></div>
+      <h4>Fornalha de Ouro</h4>
+      <div class="speed"><b>2x</b><i style="width:46px"></i></div>
+      <div class="recipe"><b>Receita</b><span class="chip">Fornalha de Ferro</span><span class="chip">8 Barras de ouro</span></div>
+    </article>
+    <article class="tier">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB4UlEQVR42qVTTS9jYRTu7+jGT7CxsdIGg8FCaVNao1UrmcWsbGZlY++bSgQRpBNmTGaIr1A6tFW09d1pDVXi8zc83uc0c28XIk0szj3vveec5z3nPM81FHd14j1m4KPpeA8tl2f4dHGChu11NMbD8t6wsw6ztx/umxTqNpZQH1iDNeSH+zYFezSoA7TeXcKyuaKCm6p4F82p4yzQUQSVvklYtlZhPwiK99xfoc6/rMA3dABnIi4Jbc+Z7DkagjXoR9PJPqrnfdINzXEahechLZc4z2O5I+zDlUnCdf0XRV87JIHeHguJd5xFxdsif9D2lIFtNwC3ytcAKmYmUDY+gtrFH8rmUTbmhXmkH7UL31H985vETUM9KBnoRtXcjLJpfJga0wF4U+Ohmj15hPLJURnHGt6SpbJljsPuuJvS0SHZDxepAXC77pskCr98zstskQAsapEaAG8iotFozMu43HrFSA6N/6S9fAFIIWnXAGp+zaLm95wEgx8NgLcg69sNWR8v0b4zxzzcB9Ngjw7geUyLOBhkEgtY/NqZOaSVS9Z1oBRH+QrAG8U8M4esUTsaAGkhogC8Ufx/BMfpAWy5HfBfsMfC0hopJUVMogZMw73ys1GpHNOZOBRFutIJHeA99gI7OH3OA+qr+wAAAABJRU5ErkJggg==" alt="Fornalha de Diamante"></div>
+      <h4>Fornalha de Diamante</h4>
+      <div class="speed"><b>3x</b><i style="width:55px"></i></div>
+      <div class="recipe"><b>Receita</b><span class="chip">Fornalha de Ouro</span><span class="chip">4 Diamantes</span><span class="chip">4 Vidros</span></div>
+    </article>
+    <article class="tier">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABvklEQVR42qVT2S5DURTtd/RFIvFiLlF6W657X8wkhJeqoaVoafvqD0QihIhEQiTCozHEHELMQ9T0OctZu9yLiDTxsO8+uWeddfZaex9H1rCO/4SDn8r7QZRf9EM7CKLyYRBGMgbPThfKtjqQPVJlrcu2OyVr+92SLQL3qh/GUwzaUQj6bVQA/Ode86N4qU3ldniPe+DZ7ULFpbroMCQXWQTmaxy+szDMl7iAjeQQvIrMfEvANd8sFeh3UbmVOP028r0ClkaA76QXmXENxuOQZN7IbL4mPnIcpRsBJTmK8vM+myBvsh6Fc83In26U4Dpvqh45o9UomGlC0WIrcsfrkDtRJ5JyxmpQvNxmE+g3ETGOFRBUuhmAe8Uv/1kuPeEeq6SkiusB8cwiEGMUKKO3JK0wn5VX6+02AY2hLqfTmVbQI+0w+INAtSVdAsqiDIvAtdAiRnLzstYBzGakcsSRyknd+k9MtjI3f7rh+xywZdwkiAd4+Lc1MZTL2bAlKIc5RELwx2GuxYPnmJhud+FqQIZJCP44/CmBY+47DX+ZA9VfOus7TVXC/tNYPjA+Jk6fvBH1BrhPuZ69LxX8J94Bnp0dQdde83EAAAAASUVORK5CYII=" alt="Fornalha de Esmeralda"></div>
+      <h4>Fornalha de Esmeralda</h4>
+      <div class="speed"><b>4x</b><i style="width:62px"></i></div>
+      <div class="recipe"><b>Receita</b><span class="chip">Fornalha de Diamante</span><span class="chip">4 Esmeraldas</span><span class="chip">4 Vidros</span></div>
+    </article>
+    <article class="tier">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABa0lEQVR42qWT6U7CQBCA+xLGSKSAAi0tohE5WlqIR0xEFA+8XsFH8on87QuN+w10sYkhTfgxzDI78821dQ73urKNOPz0mnfSb97Laf1Ghv6jpOG72tCBm8rQe5BR8CoDo7P7bn26BmCM/CeJWwsF4ZC2PzToqHouidEExK1nheGDrwV0G1PNCOiscauCAza/HBvQiyThm0QGAKS/qs4CyJ4BqrsddUL3GjPVANH4UQGwsanQAkJ3rKWGpt/j2pW0KxNplRO189/bj+Tk4Fo6tQu9C9xE7y1AezPZB95cg8jImTYYLPPQAZvsBGcVW4AOzUh5JygkJMi1gIEspVKpkKRmBlRjAayFHRcFMMRcC/5qSFx+Tx2Rr8pSfzpL/TOxdnw6tUtdrwWQnZVxiRMBBP93xoeh0/YfwFxfmwI2BHPGhweVe8qsa5QBNgRnLbAxEubWGOszXdj3wGDJwsdEe7SZ2VlhrzlbA7aRX+3+rC9CzGw1AAAAAElFTkSuQmCC" alt="Fornalha de Obsidiana"></div>
+      <h4>Fornalha de Obsidiana</h4>
+      <div class="speed"><b>5x</b><i style="width:67px"></i></div>
+      <div class="recipe"><span class="tnote">Muito resistente</span><b>Receita</b><span class="chip">Fornalha de Esmeralda</span><span class="chip">8 Obsidianas</span></div>
+    </article>
+    <article class="tier">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABYklEQVR42qWTSW7CQBBFfQ42iRKhsGCwjY2Np/aICSE5SI6UE2WdC1X6tUNbliKExKKopurXr9HO8mUh94jDT5MW0uVKPtqjlHEqp6o1wnu72hh/nWTSZUre6k7jeulVPRK0GoABfSgqOeSl+X/UEnuBJi+l1cEk6bUf4teyGQnOzcEYzpod8LvO0KS5AUfe9o94sKs4MdVV+2wkAEhpyOJ5Lk2SGw0QTUZ0mxUGi50EliDceJIGOwlWriTb0Oqd60u4HnxgsEXa5i/X2u6OBJRFv7Dv/cAMq9Q2WiMbrTEXsmZhZCrqVTUS0Bvg+ePTTUIyNjNZI9lns9lNwqYma2TyyK0EtDCpgCGxb5zfJ0fk62HQn86gf5S1gwFLjCXgsugLJyACCP7vDQb85JDKfWpbuBbMG4yKhq1NtkBPhuBK8KUFsnPaloBdQ8IHw4A4XTT3wN5rfZmX2wBLtWzNEtwjv8f1uKmIvJ9dAAAAAElFTkSuQmCC" alt="Fornalha de Netherite"></div>
+      <h4>Fornalha de Netherite</h4>
+      <div class="speed"><b>8x</b><i style="width:77px"></i></div>
+      <div class="recipe"><span class="tnote">Não queima na lava</span><b>Receita</b><span class="chip">Fornalha de Obsidiana</span><span class="chip">4 Barras de netherite</span></div>
+    </article>
+    <article class="tier top">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABGklEQVR42qWTS27CMBCGs+oCBZJUIkBKgEXpAwoU0seiN0DiJJyHiyBOwB16hJ5j6m+EI7muoihYGTvj+Wf8xXaC46EQ+d5K0zGgO39JI6NIQIfTb89kGL1KGj7IKHmTu2gp4+RdBp25iT2pj6HByHEIRnEhebyRnhH3288m8UXn8LPOQmOT5FPn8D0ChMNoVRZjZHVGqBhJZM4WcAgmyYeidcP7Eh2floaP6ufxWhci7hFkBtnuAQ1ki07rmSJ8Qjecmr1Y+QSIea9j9pMcAlZq3dzWMk7JI0gNGkHZm+dHqeW0E89HM74U+ENQaLAqGR9Nfjklh4CdVYKKZHw09ri9e0CwKpmGBu2/p1B3D+xVdgiaWElwzS/9Cy0Gcrso6mMgAAAAAElFTkSuQmCC" alt="Ultimate Furnace"></div>
+      <h4>Ultimate Furnace</h4>
+      <div class="speed"><b>128x</b><i style="width:140px"></i></div>
+      <div class="recipe"><span class="tnote">Épica · não queima na lava</span><b>Receita</b><span class="chip">As 7 fornalhas</span><span class="chip">Estrela do Nether</span><span class="chip">Barra de netherite</span></div>
+    </article>
+  </div>
+
+  <h3>Kits de melhoria</h3>
+  <p class="sub">Clique direito com o kit numa fornalha do nível anterior (o de cobre vai numa fornalha comum): ela vira o próximo nível ali mesmo, com os itens, o combustível e o progresso. Um kit errado avisa qual fornalha ele precisa. A Ultimate Furnace não tem kit.</p>
+  <div class="kits">
+    <article class="kit">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR42mNgGF6gwk3nPzEYrwEny7z+P28PBdPY2AQNACnS0tLC0AwTI8oFMM3/Z8mDMbJBRHsBpBEbmygvgBQj24zMpo8XYAGGHJAgMZK8gCs6CRpAUUIamgAAboTomeh+ddcAAAAASUVORK5CYII=" alt="Kit de Melhoria (Cobre)"></div>
+      <h4>Kit de Melhoria (Cobre)</h4>
+      <p>Fornalha vira Fornalha de Cobre · 8 Barras de cobre + Pedra</p>
+    </article>
+    <article class="kit">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR42mNgGF6goqLiPzEYrwEnTpz4//TpUzCNjU3QAJAiLS0tDM0wMaJcANP8f5Y8GCMbRLQXQBqxsYnyAkgxss3IbPp4ARZgyAEJEiPJC7iik6ABFCWkoQkAbzImsJDyciMAAAAASUVORK5CYII=" alt="Kit de Melhoria (Ferro)"></div>
+      <h4>Kit de Melhoria (Ferro)</h4>
+      <p>Fornalha de Cobre vira Fornalha de Ferro · 8 Barras de ferro + Pedra</p>
+    </article>
+    <article class="kit">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR42mNgGF5gYoXuf2IwXgM+nfT5//95OJjGxiZoAEiRlpYWhmaYGFEugGn+P0segpEMItoLII3Y2ER5AawYyWZkNn28AAsw5IAEiZHkBVzRSdAAihLS0AQAnn8MoN52jToAAAAASUVORK5CYII=" alt="Kit de Melhoria (Ouro)"></div>
+      <h4>Kit de Melhoria (Ouro)</h4>
+      <p>Fornalha de Ferro vira Fornalha de Ouro · 8 Barras de ouro + Pedra</p>
+    </article>
+    <article class="kit">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR42mNgGF7Asq3xPzEYrwHxD278z/3/A0xjYxM0AKRIS0sLQzNMjCgXwDT/nyUPxsgGEe0FkEZsbKK8AFKMbDMymz5egAUYckCCxEjyAq7oJGgARQlpaAIAahATFE2Ka9MAAAAASUVORK5CYII=" alt="Kit de Melhoria (Diamante)"></div>
+      <h4>Kit de Melhoria (Diamante)</h4>
+      <p>Fornalha de Ouro vira Fornalha de Diamante · 4 Diamantes + 4 Vidros + Pedra</p>
+    </article>
+    <article class="kit">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR42mNgGF5AtdL+PzEYrwH2p7P+e7ysBNPY2AQNACnS0tLC0AwTI8oFMM3/Z8mDMbJBRHsBpBEbmygvgBQj24zMpo8XYAGGHJAgMZK8gCs6CRpAUUIamgAANHniMfn2wqIAAAAASUVORK5CYII=" alt="Kit de Melhoria (Esmeralda)"></div>
+      <h4>Kit de Melhoria (Esmeralda)</h4>
+      <p>Fornalha de Diamante vira Fornalha de Esmeralda · 4 Esmeraldas + 4 Vidros + Pedra</p>
+    </article>
+    <article class="kit">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR42mNgGF5AWdL4PzEYrwHWWqH/nQ0SwTQ2NkEDQIq0tLQwNMPEiHIBTPP/WfJgjGwQ0V4AacTGJsoLIMXINiOz6eMFWIAhByRIjCQv4IpOggZQlJCGJgAAe6aqwQExKsEAAAAASUVORK5CYII=" alt="Kit de Melhoria (Obsidiana)"></div>
+      <h4>Kit de Melhoria (Obsidiana)</h4>
+      <p>Fornalha de Esmeralda vira Fornalha de Obsidiana · 8 Obsidianas + Pedra</p>
+    </article>
+    <article class="kit">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR42mNgGF5AR13jPzEYrwFeji7/Q738wDQ2NkEDQIq0tLQwNMPEiHIBTPP/WfJgjGwQ0V4AacTGJsoLIMXINiOz6eMFWIAhByRIjCQv4IpOggZQlJCGJgAAQ1+xBTYUyzYAAAAASUVORK5CYII=" alt="Kit de Melhoria (Netherite)"></div>
+      <h4>Kit de Melhoria (Netherite)</h4>
+      <p>Fornalha de Obsidiana vira Fornalha de Netherite · 4 Barras de netherite + Pedra</p>
+    </article>
+  </div>
+
+  <h3>Upgrades de minério</h3>
+  <p class="sub">Clique direito numa fornalha do SlowzFurnaces para instalar; Shift com a mão vazia tira o upgrade.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeUlEQVR42mNgoBU4uMDmPzY2XtCap/mfGIxT86eTPmD8/2M0nI2Nj9UQmAGiQjJ4McgwnAaAJAkZgNUFoEAi1gUwAzACFtmA//MC/z+oskc4G4lPVBiAFCMbgMzHGgYwL5ASBni9QHIgUtUAQokIZzqgOClTJTORAwDUhTQ+46hYHAAAAABJRU5ErkJggg==" alt="Duplicador de Minérios"></div>
+      <h4>Upgrade: Duplicador de Minérios</h4>
+      <div class="meta">Minérios rendem 2x</div>
+      <p>Minérios e minérios brutos rendem o dobro na fornalha.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Barra de netherite</span><span class="chip">4 Blocos de diamante</span><span class="chip">4 Blocos de ouro</span></div>
+    </article>
+    <article class="card">
+      <div class="slot"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeUlEQVR42mNgoBWYrX/mPzY2XpCl0POfGIxT8yHr/2D8wu0/nI2Nj9UQmAGiQjJ4McgwnAaAJEGKqv///x//4AZcEzIfqwtAgYTsApBiZAOQ+TADMAKWWC/QJgxgXiAlDPB6gZgwINsLBA0glIhwpgOKkzJVMhM5AABY5ERNpQDcegAAAABJRU5ErkJggg==" alt="Quadruplicador de Minérios"></div>
+      <h4>Upgrade: Quadruplicador de Minérios</h4>
+      <div class="meta">Minérios rendem 4x</div>
+      <p>No lugar do duplicador: minérios e minérios brutos rendem quatro vezes mais.</p>
+      <div class="recipe"><b>Receita</b><span class="chip">Estrela do Nether</span><span class="chip">2 Duplicadores</span><span class="chip">4 Barras de netherite</span><span class="chip">2 Blocos de esmeralda</span></div>
+    </article>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">COBBLEVERSE 1.8.1 · Minecraft 1.21.1 · Fabric · Cobblemon 1.8.4. Mods por slowz.</div></footer>
+</body>
+</html>
